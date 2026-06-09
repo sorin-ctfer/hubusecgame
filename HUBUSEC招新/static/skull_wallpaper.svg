@@ -1,0 +1,80 @@
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+  <!-- 红色恐怖背景 -->
+  <defs>
+    <radialGradient id="bloodGradient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#8B0000;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#DC143C;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#4B0000;stop-opacity:1" />
+    </radialGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge> 
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/> 
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- 背景 -->
+  <rect width="100%" height="100%" fill="url(#bloodGradient)"/>
+  
+  <!-- 骷髅头主体 -->
+  <g transform="translate(960,540)" filter="url(#glow)">
+    <!-- 头骨轮廓 -->
+    <ellipse cx="0" cy="-50" rx="180" ry="200" fill="#F5F5DC" stroke="#8B4513" stroke-width="3"/>
+    
+    <!-- 眼窝 -->
+    <ellipse cx="-60" cy="-80" rx="35" ry="45" fill="#000000"/>
+    <ellipse cx="60" cy="-80" rx="35" ry="45" fill="#000000"/>
+    
+    <!-- 眼中红光 -->
+    <circle cx="-60" cy="-80" r="8" fill="#FF0000" opacity="0.8">
+      <animate attributeName="opacity" values="0.8;1;0.8" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="60" cy="-80" r="8" fill="#FF0000" opacity="0.8">
+      <animate attributeName="opacity" values="0.8;1;0.8" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    
+    <!-- 鼻孔 -->
+    <polygon points="0,-20 -15,20 15,20" fill="#000000"/>
+    
+    <!-- 嘴巴和牙齿 -->
+    <ellipse cx="0" cy="40" rx="80" ry="30" fill="#000000"/>
+    
+    <!-- 牙齿 -->
+    <rect x="-70" y="25" width="8" height="25" fill="#F5F5DC"/>
+    <rect x="-55" y="20" width="8" height="30" fill="#F5F5DC"/>
+    <rect x="-40" y="25" width="8" height="25" fill="#F5F5DC"/>
+    <rect x="-25" y="20" width="8" height="30" fill="#F5F5DC"/>
+    <rect x="-10" y="25" width="8" height="25" fill="#F5F5DC"/>
+    <rect x="5" y="25" width="8" height="25" fill="#F5F5DC"/>
+    <rect x="20" y="20" width="8" height="30" fill="#F5F5DC"/>
+    <rect x="35" y="25" width="8" height="25" fill="#F5F5DC"/>
+    <rect x="50" y="20" width="8" height="30" fill="#F5F5DC"/>
+    <rect x="65" y="25" width="8" height="25" fill="#F5F5DC"/>
+    
+    <!-- 裂纹 -->
+    <path d="M -120,-100 Q -100,-80 -90,-60 Q -85,-40 -80,-20" stroke="#8B4513" stroke-width="2" fill="none"/>
+    <path d="M 120,-100 Q 100,-80 90,-60 Q 85,-40 80,-20" stroke="#8B4513" stroke-width="2" fill="none"/>
+    <path d="M -50,100 Q -30,120 0,130 Q 30,120 50,100" stroke="#8B4513" stroke-width="2" fill="none"/>
+  </g>
+  
+  <!-- 血滴效果 -->
+  <g opacity="0.7">
+    <ellipse cx="300" cy="200" rx="8" ry="15" fill="#8B0000">
+      <animateTransform attributeName="transform" type="translate" values="0,0; 0,800" dur="3s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="1500" cy="150" rx="6" ry="12" fill="#DC143C">
+      <animateTransform attributeName="transform" type="translate" values="0,0; 0,900" dur="4s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="800" cy="100" rx="10" ry="18" fill="#8B0000">
+      <animateTransform attributeName="transform" type="translate" values="0,0; 0,950" dur="2.5s" repeatCount="indefinite"/>
+    </ellipse>
+  </g>
+  
+  <!-- 警告文字 -->
+  <text x="960" y="900" text-anchor="middle" font-family="Arial Black" font-size="48" fill="#FF0000" opacity="0.8">
+    <animate attributeName="opacity" values="0.8;1;0.8" dur="1.5s" repeatCount="indefinite"/>
+    SYSTEM INFECTED - 系统已感染
+  </text>
+</svg>

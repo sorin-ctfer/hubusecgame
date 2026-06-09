@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HUBUSEC · 模拟渗透</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="static/logo.png" />
+</head>
+<body>
+  <!-- 移动端提示界面 -->
+  <div id="mobileWarning" class="mobile-warning" style="display: none;">
+    <div class="mobile-warning-content">
+      <div class="mobile-warning-icon">
+        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="5" y="4" width="14" height="17" rx="2" stroke="#333" stroke-width="2" fill="none"/>
+          <path d="M9 1h6v3H9V1z" fill="#666"/>
+          <circle cx="12" cy="18" r="1" fill="#333"/>
+        </svg>
+      </div>
+      <h2>屏幕尺寸过小</h2>
+      <p>为了获得最佳体验，请使用桌面设备或平板电脑访问</p>
+      <div class="mobile-warning-suggestion">
+        <div class="suggestion-item">
+          <span class="suggestion-icon">🗔</span>
+          <span>推荐使用桌面浏览器</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Windows 桌面层 -->
+  <div id="desktop" class="desktop">
+    <div class="desktop-wallpaper"></div>
+
+    <!-- 左侧桌面图标（使用真实图标） -->
+    <div class="desktop-icons">
+      <div class="desktop-icon">
+        <img src="static/我的电脑.png" alt="此电脑" class="icon-img" />
+        <div class="icon-label">此电脑</div>
+      </div>
+      <div class="desktop-icon">
+        <img src="static/回收站.png" alt="回收站" class="icon-img" />
+        <div class="icon-label">回收站</div>
+      </div>
+      <div class="desktop-icon" id="browserIcon">
+        <img src="static/浏览器.png" alt="浏览器" class="icon-img" />
+        <div class="icon-label">浏览器</div>
+      </div>
+    </div>
+
+    <!-- 居中小窗“浏览器” -->
+    <div id="browserWindow" class="window browser is-active">
+      <div class="browser-titlebar">
+        <div class="browser-tabs">
+          <div class="tab is-active"><span class="tab-favicon"></span><span class="tab-title">视频平台</span></div>
+        </div>
+        <div class="browser-controls">
+          <button class="ctrl-btn" aria-label="最小化">—</button>
+          <button class="ctrl-btn" aria-label="最大化">▢</button>
+          <button class="ctrl-btn close" aria-label="关闭">×</button>
+        </div>
+      </div>
+      <div class="browser-toolbar">
+        <div class="addr-left">
+          <span class="lock-indicator lock-safe">🟢</span>
+        </div>
+        <div class="address-bar"><span id="addressText">https://video.example.com</span></div>
+        <div class="addr-right">
+          <button class="refresh-btn" id="btnRefresh" title="刷新">⟳</button>
+        </div>
+      </div>
+      <div class="browser-content">
+        <!-- 页面：视频平台 -->
+        <section id="pageVideo" class="page is-visible">
+          <div class="site-header">
+            <div class="site-logo"></div>
+            <div class="site-nav">
+              <span class="nav-item is-active">首页</span>
+              <span class="nav-item">电视剧</span>
+              <span class="nav-item">电影</span>
+              <span class="nav-item">综艺</span>
+              <span class="nav-item">纪录片</span>
+            </div>
+            <div class="site-search"><input placeholder="搜索视频/作者" /></div>
+          </div>
+
+          <div class="news-ticker">
+            <span class="news-label">新闻</span>
+            <span class="news-text">近日，湖北大学疑似遭受未知网络袭击</span>
+          </div>
+
+          <div class="video-grid">
+            <div class="video-card">
+              <div class="thumb" style="background-image: url('static/新闻背景和湖大网站背景.jpg'); background-size: cover; background-position: center;"></div>
+              <div class="meta">
+                <div class="title">校园纪录片：晨光中的珞珈山</div>
+                <div class="author">UP 主：湖大映像</div>
+              </div>
+            </div>
+            <div class="video-card">
+              <div class="thumb" style="background-image: url('static/HUBUSEC会长头像.jpg'); background-size: cover; background-position: center;"></div>
+              <div class="meta">
+                <div class="title">CS 导论：初探网络安全</div>
+                <div class="author">UP 主：HUBUSEC</div>
+              </div>
+            </div>
+            <div class="video-card">
+              <div class="thumb" style="background-image: url('static/新闻背景和湖大网站背景.jpg'); background-size: cover; background-position: center;"></div>
+              <div class="meta">
+                <div class="title">校园 Vlog：一日食堂测评</div>
+                <div class="author">UP 主：湖大生活</div>
+              </div>
+            </div>
+            <div class="video-card">
+              <div class="thumb" style="background-image: url('static/k13in.jpg'); background-size: cover; background-position: center;"></div>
+              <div class="meta">
+                <div class="title">技术分享：浏览器漏洞与防护</div>
+                <div class="author">UP 主：K13in</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 页面：恶意网站（更真实的登录诱导界面） -->
+        <section id="pageMalicious" class="page">
+          <div class="phish-header">
+            <div class="phish-brand">HUBU 校园统一身份认证</div>
+            <div class="phish-status">
+              <span class="not-secure">不安全</span>
+              <span class="sep">|</span>
+              <span class="host">hubu-portal-login.security-check.net</span>
+            </div>
+          </div>
+          <div class="phish-body">
+            <div class="login-panel">
+              <div class="login-title">请登录以继续</div>
+              <label>学号/工号</label>
+              <input type="text" placeholder="例如：2025xxxx" />
+              <label>密码</label>
+              <input type="password" placeholder="请输入密码" />
+              <button class="login-btn" disabled>登录</button>
+              <div class="login-tip">系统维护中，请稍后重试</div>
+            </div>
+            <div class="security-note">
+              正在进行安全检查…
+            </div>
+          </div>
+
+          <!-- XSS Attack Overlay 模拟 -->
+          <div id="xssOverlay" class="xss-overlay hidden">
+            <div class="xss-card">
+              <div class="xss-title">你已被入侵</div>
+              <div class="xss-body">
+                <div class="xss-line">此页面触发了恶意脚本，已尝试获取你的 IP。</div>
+                <div class="xss-ip">你的 IP 地址为：<span id="userIp">检测中…</span></div>
+                <div class="xss-disclaimer">（此处仅作游戏参考，并未对你有任何实质性的攻击）</div>
+              </div>
+              <div class="xss-actions">
+                <!-- 移除返回按钮，用户只能等待自动进入下一流程 -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 页面：文件编辑器 -->
+        <section id="pageFileEditor" class="page">
+          <div class="editor-container">
+            <div class="editor-header">
+              <h1>文件上传漏洞测试</h1>
+              <p>检测到目标服务器存在文件上传漏洞，可以尝试上传恶意文件</p>
+              <div class="vulnerability-info">
+                <h4>漏洞说明：</h4>
+                <p>• 服务器未对上传文件进行严格过滤</p>
+                <p>• 可以上传PHP脚本文件获取服务器控制权</p>
+                <p>• 建议上传一句话木马进行测试</p>
+              </div>
+            </div>
+            <div class="upload-section">
+              <h3>上传文件内容：</h3>
+              <div class="upload-hint">
+                <p>💡 提示：尝试上传PHP一句话木马代码：&lt;?php eval($_GET[0]);?&gt;</p>
+              </div>
+              <textarea id="desktopFileContent" class="file-textarea" placeholder="请输入PHP代码内容..."></textarea>
+              <button id="desktopSubmitBtn" class="submit-button">提交文件</button>
+            </div>
+            <div id="desktopResult" class="result-section" style="display: none;"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- 任务栏 -->
+    <div class="taskbar">
+      <div class="task-left">
+        <div class="start-btn"><img src="static/windows.png" alt="Windows" class="win-icon" /></div>
+        <div class="search-box">在此处输入搜索内容</div>
+        <div class="pinned">
+          <div class="p-icon"></div>
+          <div class="p-icon"></div>
+          <div class="p-icon"></div>
+        </div>
+      </div>
+      <div class="task-right">
+        <div class="tray"></div>
+        <div class="clock" id="clock">00:00</div>
+      </div>
+    </div>
+
+    <!-- 邮件：右下角 toast -->
+    <div id="mailToast" class="mail-toast hidden">
+      <div class="from" id="toastFrom">来自：unknown@strange-mail.xyz</div>
+      <div class="subject" id="toastSubject">安全提醒</div>
+      <div class="preview" id="toastPreview">点击查看详情</div>
+    </div>
+
+    <!-- 邮件详情弹窗（居中，关闭键在右上角） -->
+    <div id="mailModal" class="mail-modal hidden" role="dialog" aria-modal="true">
+      <div class="mail-dialog">
+        <button class="modal-close" id="mailClose" aria-label="关闭">×</button>
+        <div class="mail-header" id="mailHeader">来自：unknown@strange-mail.xyz</div>
+        <div class="mail-body" id="mailBody">
+          新生你好，匿名黑客愈发猖狂，湖大网络安全岌岌可危，我们怀疑你可能卷入了网络安全事件当中，请协助我们进行调查！
+        </div>
+        <div class="mail-actions" id="mailActions">
+          <button id="btnDetail" class="btn-primary">查看详细</button>
+          <button id="btnIgnore" class="btn-ghost">忽略</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- HUBUSEC 启动与长按交互层（覆盖桌面） -->
+  <div id="hubusecBoot" class="hubusec-boot hidden">
+    <div class="boot-inner">
+      <img src="static/logo.png" alt="HUBUSEC" class="hubusec-logo invertable" id="hubuLogo" />
+      <div class="boot-tip">长按 logo，拯救湖大</div>
+      <div class="progress-wrap">
+        <div class="progress-bar" id="pressProgress"></div>
+      </div>
+    </div>
+    <div id="whiteBlocks" class="white-block-layer"></div>
+  </div>
+
+  <!-- 白场 + 打字 + 色块爆发 + 叛逆主界面 -->
+  <div id="finalStage" class="final-stage hidden">
+    <div id="whiteout" class="whiteout"></div>
+    <div id="typing" class="typing-area">
+      <span class="typing-caret"></span>
+    </div>
+    <div id="colorBurst" class="color-burst"></div>
+    <div id="slashLines" class="slash-lines hidden">
+      <div class="slash-line slash-1"></div>
+      <div class="slash-line slash-2"></div>
+      <div class="slash-line slash-3"></div>
+      <div class="slash-line slash-4"></div>
+      <div class="slash-line slash-5"></div>
+    </div>
+    <div id="graffiti" class="graffiti hidden">
+      <div class="noise"></div>
+      <div class="collage-title" aria-label="HUBUSEC">
+        <span class="piece">H</span>
+        <span class="piece">U</span>
+        <span class="piece">B</span>
+        <span class="piece">U</span>
+        <span class="piece">S</span>
+        <span class="piece">E</span>
+        <span class="piece">C</span>
+      </div>
+      <button id="startMissionBtn" class="start-mission-btn hidden">开始任务</button>
+    </div>
+  </div>
+
+  <!-- 系统接入转场界面 -->
+  <div id="systemTransition" class="system-transition hidden">
+    <!-- 代码滚动层 -->
+    <div id="codeMatrix" class="code-matrix hidden">
+      <div class="code-lines" id="codeLines"></div>
+    </div>
+    
+    <!-- 系统消息层 -->
+    <div id="systemMessage" class="system-message hidden">
+      <div class="message-text">协会内网成功接入，已强制重新启动</div>
+    </div>
+    
+    <!-- ASCII艺术字层 -->
+    <div id="asciiArt" class="ascii-art hidden">
+      <pre class="ascii-text">
+██╗  ██╗██╗   ██╗██████╗ ██╗   ██╗███████╗███████╗ ██████╗
+██║  ██║██║   ██║██╔══██╗██║   ██║██╔════╝██╔════╝██╔════╝
+███████║██║   ██║██████╔╝██║   ██║███████╗█████╗  ██║     
+██╔══██║██║   ██║██╔══██╗██║   ██║╚════██║██╔══╝  ██║     
+██║  ██║╚██████╔╝██████╔╝╚██████╔╝███████║███████╗╚██████╗
+╚═╝  ╚═╝ ╚═════╝ ╚═════╝  ╚═════╝ ╚══════╝╚══════╝ ╚═════╝
+      </pre>
+    </div>
+    
+    <!-- 加载进度条 -->
+    <div id="loadingBar" class="loading-section hidden">
+      <div class="loading-text">系统初始化中...</div>
+      <div class="progress-container">
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-percent" id="progressPercent">0%</div>
+      </div>
+    </div>
+    
+    <!-- Windows开机动画 -->
+    <div id="windowsBoot" class="windows-boot hidden">
+      <div class="boot-logo">
+        <img src="static/windows.png" alt="Windows" class="windows-logo" />
+        <div class="boot-spinner"></div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- 保密协议弹窗 -->
+  <div id="agreementModal" class="agreement-modal hidden">
+    <div class="agreement-backdrop"></div>
+    <div class="agreement-container">
+      <!-- 背景层 -->
+      <div class="agreement-bg-layer bg-white"></div>
+      <div class="agreement-bg-layer bg-red"></div>
+      <div class="agreement-bg-layer bg-black"></div>
+      
+      <!-- 内容层 -->
+      <div class="agreement-content">
+        <div class="agreement-header">
+          <h2 class="agreement-title">HUBUSEC 机密任务协议</h2>
+          <div class="danger-mark">⚠️ 绝密 ⚠️</div>
+        </div>
+        
+        <div class="agreement-body">
+          <div class="agreement-text">
+            <p><strong>网络安全行动保密协议</strong></p>
+            <p>鉴于湖北大学网络安全事件的紧急性和敏感性，参与本次行动的所有人员必须严格遵守以下保密条款：</p>
+            <ul>
+              <li>对本次行动中获取的所有信息严格保密</li>
+              <li>不得向任何第三方透露行动细节、技术手段或调查结果</li>
+              <li>所有相关资料仅限内部使用，禁止外传</li>
+              <li>行动结束后，相关信息将按规定销毁</li>
+              <li>违反保密协议将承担相应法律责任</li>
+            </ul>
+            <p class="warning-text">⚠️ 此协议具有法律效力，请认真阅读并严格遵守 ⚠️</p>
+          </div>
+          
+          <div class="agreement-form">
+            <div class="input-group">
+              <label for="agreementInput">请键入确认文字：</label>
+              <input type="text" id="agreementInput" placeholder="我同意协议并按照要求保密" />
+              <div class="input-status" id="inputStatus"></div>
+            </div>
+            
+            <div class="input-group">
+              <label for="nameInput">保密人姓名：</label>
+              <input type="text" id="nameInput" placeholder="请输入您的姓名" />
+            </div>
+            
+            <div class="agreement-actions">
+              <button id="confirmAgreement" class="btn-confirm" disabled>确认并开始任务</button>
+              <button id="cancelAgreement" class="btn-cancel">取消</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
+
+
